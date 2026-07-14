@@ -1,22 +1,33 @@
 // Sidebar.jsx
-import React from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
     faGraduationCap,
     faBook,
     faClipboard,
-    faBell,
-    faCircleQuestion,
     faArrowRightFromBracket,
     faPlus,
     faCircleUser,
+    faBell,
 } from "@fortawesome/free-solid-svg-icons";
 
 import "./Sidebar.css";
 import logo from "./logo.png";
+import { api } from "../services/api";
 
-function Sidebar({ openCreateModal, openJoinModal }) {
+function Sidebar({ openCreateModal, openJoinModal, onLogoutRequest }) {
+    const [unreadCount, setUnreadCount] = useState(0);
+    const loadUnread = useCallback(async () => {
+        try { setUnreadCount((await api.notifications()).filter((item) => !item.is_read).length); } catch { setUnreadCount(0); }
+    }, []);
+    useEffect(() => {
+        loadUnread();
+        const refresh = () => loadUnread();
+        window.addEventListener("notifications:changed", refresh);
+        const interval = window.setInterval(loadUnread, 30000);
+        return () => { window.removeEventListener("notifications:changed", refresh); window.clearInterval(interval); };
+    }, [loadUnread]);
 
     return (
         <aside className="sidebar">
@@ -58,16 +69,15 @@ function Sidebar({ openCreateModal, openJoinModal }) {
                             My Assessments
                         </button>
                     </NavLink>
-{/* 
                     <NavLink to="/notifications">
                         <button>
                             <span className="icon">
                                 <FontAwesomeIcon icon={faBell} />
                             </span>
 
-                            Notifications
+                            Notifications {unreadCount > 0 && <span className="notification-badge">{unreadCount > 99 ? "99+" : unreadCount}</span>}
                         </button>
-                    </NavLink> */}
+                    </NavLink>
 
                 </div>
             </div>
@@ -81,7 +91,7 @@ function Sidebar({ openCreateModal, openJoinModal }) {
                 >
                     <span className="icon">
                         <FontAwesomeIcon icon={faPlus} />
-                    </span>  Create New Class
+                    </span>  Create Class
                 </button>
 
                 {/* JOIN CLASS */}
@@ -95,16 +105,16 @@ function Sidebar({ openCreateModal, openJoinModal }) {
                 </button>
 
                 <div className="menu">
-
+{/* 
                     <button>
                         <span className="icon">
                             <FontAwesomeIcon icon={faCircleQuestion} />
                         </span>
 
                         Help
-                    </button>
+                    </button> */}
 
-                    <button>
+                    <button onClick={onLogoutRequest}>
                         <span className="icon">
                             <FontAwesomeIcon
                                 icon={faArrowRightFromBracket}

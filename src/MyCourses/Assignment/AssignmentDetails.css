@@ -15,7 +15,7 @@
 }
 
 .assignment-top h1 {
-  font-size: 56px;
+  font-size: 45px;
   color: var(--text);
   line-height: 1.1;
   max-width: 700px;
@@ -77,36 +77,102 @@
 }
 
 .instruction-box p {
-  color: var(--textdim);
-
+  color: var(--text);
   line-height: 2;
-
   white-space: pre-line;
 }
 
-/* REFERENCE */
+/* =========================
+   REFERENCE TABS
+========================= */
+
+.reference-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.reference-tabs button {
+  flex: 1;
+  background: var(--menu);
+  color: var(--text);
+  border: none;
+  border-radius: 14px;
+  padding: 18px 14px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+  transition: all 0.2s ease;
+}
+
+.reference-tabs button:hover {
+    transform: scale(1.02);
+}
+
+.reference-tabs .active-tab {
+  background: var(--button);
+  color: #fff;
+}
+
+/* =========================
+   TEXT REFERENCE
+========================= */
+
+.reference-text-box {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.reference-text-box p {
+  color: var(--textdim);
+  line-height: 1.8;
+  white-space: pre-line;
+  margin: 0;
+}
+
+/* =========================
+   FILE REFERENCE
+========================= */
+
+.reference-file-link-box {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
 
 .reference-file {
   background: var(--card);
-  border:1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
   border-radius: 16px;
   padding: 18px 20px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reference-file:hover {
+  transform: scale(1.02);
+  border-color: rgba(59,130,246,0.35);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
 }
 
 .reference-left {
   display: flex;
   align-items: center;
   gap: 16px;
+  width: 100%;
 }
 
 .file-icon-box {
   width: 52px;
   height: 52px;
+  min-width: 52px;
   border-radius: 14px;
-  background:rgba(59,130,246,0.12);
+  background: rgba(59,130,246,0.12);
   color: #3b82f6;
   display: flex;
   align-items: center;
@@ -116,37 +182,15 @@
 
 .reference-left h4 {
   color: var(--text);
-  margin-bottom: 6px;
+  font-size: 15px;
+  margin: 0 0 4px;
+  word-break: break-word;
 }
 
 .reference-left p {
   color: var(--textdim);
   font-size: 13px;
-}
-
-.download-btn {
-  width: 42px;
-  height: 42px;
-  border: none;
-  border-radius: 12px;
-  background: var(--bg);
-  color: var(--text);
-  cursor: pointer;
-}
-
-/* REFERENCE TEXT */
-
-.reference-text-box {
-  background: var(--card);
-  border:1px solid rgba(255,255,255,0.08);
-  border-radius: 16px;
-  padding: 24px;
-}
-
-.reference-text-box p {
-  color: var(--textdim);
-  line-height: 1.8;
-  white-space: pre-line;
+  margin: 0;
 }
 
 /* SUBMISSION */
@@ -165,6 +209,15 @@
 
 .submission-box p {
   color: var(--textdim);
+}
+
+.submitted-box {
+  border-style: solid;
+}
+
+.submitted-box p {
+  color: #6ee7b7;
+  font-weight: 800;
 }
 .uploaded-file-name {
   margin-top: 10px;
@@ -272,14 +325,9 @@
 
 .teacher-submission-section {
   margin-top: 40px;
-
   background: var(--card);
-
-  border:
-    1px solid rgba(255,255,255,0.08);
-
+  border: 1px solid rgba(255,255,255,0.08);
   border-radius: 18px;
-
   overflow: hidden;
 }
 
@@ -289,11 +337,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   padding: 24px;
-
-  border-bottom:
-    1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
 .teacher-top h2 {
@@ -312,26 +357,18 @@
   display: flex;
   align-items: center;
   gap: 10px;
-
   background: var(--bg);
-
-  border:
-    1px solid rgba(255,255,255,0.08);
-
+  border: 1px solid rgba(255,255,255,0.08);
   border-radius: 12px;
-
   padding: 12px 16px;
-
   color: var(--text);
 }
 
 .filter-box select {
-  background: transparent;
+  background: var(--bg);
   color: var(--text);
-
   border: none;
   outline: none;
-
   cursor: pointer;
 }
 
@@ -345,35 +382,22 @@
 
 .table-header {
   display: grid;
-  grid-template-columns:
-    2fr 2fr 2fr 2fr;
-
+  grid-template-columns: 2.3fr 1.5fr 1.4fr 1.5fr;
   padding: 18px 24px;
-
   background: rgba(255,255,255,0.03);
-
   color: var(--text);
-
   font-weight: 700;
-
-  border-bottom:
-    1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
 /* ROW */
 
 .table-row {
   display: grid;
-  grid-template-columns:
-    2fr 2fr 2fr 2fr;
-
+  grid-template-columns: 2.3fr 1.5fr 1.4fr 1.5fr;
   align-items: center;
-
   padding: 20px 24px;
-
-  border-bottom:
-    1px solid rgba(255,255,255,0.08);
-
+  border-bottom: 1px solid rgba(255,255,255,0.08);
   color: var(--text);
 }
 
@@ -388,56 +412,61 @@
 .student-avatar {
   width: 42px;
   height: 42px;
-
   border-radius: 50%;
-
-  background:
-    rgba(59,130,246,0.12);
-
+  background: rgba(59,130,246,0.12);
   color: #3b82f6;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   font-size: 13px;
   font-weight: 700;
 }
 
-/* STATUS */
+/* =========================
+   STATUS
+========================= */
 
 .table-status {
   width: fit-content;
-
   padding: 8px 14px;
-
   border-radius: 999px;
-
   font-size: 14px;
   font-weight: 600;
 }
 
-.table-status.success {
-  background:
-    rgba(0,255,170,0.12);
-
-  color: #6ee7b7;
+.table-status.onTime {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
 }
 
-.table-status.warning {
-  background:
-    rgba(255,204,0,0.12);
-
+.table-status.late {
+  background: rgba(255, 204, 0, 0.15);
   color: #ffd166;
 }
 
-.table-status.danger {
-  background:
-    rgba(255,0,0,0.12);
-
+.table-status.unsubmitted {
+  background: rgba(255, 0, 0, 0.12);
   color: #ff7b7b;
 }
 
+/* FILE LINK */
+
+.submission-file-link {
+  color: #7fb0ff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.submission-file-link:hover {
+  text-decoration: underline;
+}
+
+/* TEXT NOTE */
+
+.submission-text-note {
+  color: var(--textdim);
+  font-weight: 700;
+}
 /* RESPONSIVE */
 
 @media (max-width: 900px) {

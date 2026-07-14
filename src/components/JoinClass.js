@@ -1,55 +1,57 @@
-// JoinClassModal.jsx
-import React from "react";
+import React, { useState } from "react";
 import "./CreateClass.css";
+import { api } from "../services/api";
 
 const JoinClassModal = ({ closeModal }) => {
+  const [courseCode, setCourseCode] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const handleJoin = async () => {
+    setBusy(true);
+    setMessage("");
+
+    try {
+      await api.joinCourse(courseCode);
+      window.dispatchEvent(new Event("courses:changed"));
+      closeModal();
+    } catch (err) {
+      setMessage(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <div className="modal-overlay">
       <div className="modal-container join-modal">
-
-        {/* Header */}
         <div className="modal-header">
-
-          <h2>Join Class</h2>
-
-          <button
-            className="close-btn"
-            onClick={closeModal}
-          >
-            ×
+          <div>
+            <h2>Join class</h2>
+            <p>Enter the course code your teacher shared.</p>
+          </div>
+          <button className="close-btn" onClick={closeModal} aria-label="Close">
+            x
           </button>
         </div>
 
-        {/* Body */}
         <div className="modal-body">
-
-          <div className="join-description">
-            Enter the unique Class ID provided by your instructor
-            to enroll in a new course.
-          </div>
-
-          <div className="input-group join-input">
-            <label>Class ID</label>
-
+          <label className="modal-field">
+            Course code
             <input
               type="text"
-              placeholder="e.g., ABC-123-XYZ"
+              value={courseCode}
+              onChange={(event) => setCourseCode(event.target.value.toUpperCase())}
+              placeholder="PHY-X92KQ"
             />
-          </div>
+          </label>
+
+          {message && <div className="form-message error">{message}</div>}
         </div>
 
-        {/* Footer */}
         <div className="modal-footer">
-
-          <button
-            className="cancel-btn"
-            onClick={closeModal}
-          >
-            Cancel
-          </button>
-
-          <button className="join-btn">
-            Join Class →
+          <button className="join-btn modal-primary" onClick={handleJoin} disabled={busy || !courseCode.trim()}>
+            {busy ? "Joining..." : "Join class"}
           </button>
         </div>
       </div>

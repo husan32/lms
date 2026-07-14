@@ -1,142 +1,98 @@
-// CreateClassModal.jsx
 import React, { useState } from "react";
 import "./CreateClass.css";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-    faShieldHalved,
-    faIdCard,
-} from "@fortawesome/free-solid-svg-icons";
+import { api } from "../services/api";
 
 const CreateClassModal = ({ closeModal }) => {
-  const [commentPermission, setCommentPermission] = useState(false);
-  const [fileSharing, setFileSharing] = useState(false);
+  const [form, setForm] = useState({ name: "" });
+  const [commentPermission, setCommentPermission] = useState(true);
+  const [fileSharing, setFileSharing] = useState(true);
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const updateForm = (event) => {
+    setForm({ ...form, [event.target.name]: event.target.value });
+  };
+
+  const handleSubmit = async () => {
+    setBusy(true);
+    setMessage("");
+
+    try {
+      const payload = {
+        name: form.name,
+        description: [
+          `Comment permission: ${commentPermission ? "on" : "off"}`,
+          `File sharing: ${fileSharing ? "on" : "off"}`,
+        ].join("\n"),
+      };
+
+      const course = await api.createCourse(payload);
+      window.dispatchEvent(new Event("courses:changed"));
+      setMessage(`Class created. Course code: ${course.course_code}`);
+      setTimeout(closeModal, 900);
+    } catch (err) {
+      setMessage(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
 
   return (
     <div className="modal-overlay">
-      <div className="modal-container">
-
-        {/* Header */}
+      <div className="modal-container class-modal">
         <div className="modal-header">
           <div>
-            <h2>Create New Class</h2>
-
-            <p>
-              Configure the foundational settings for your new
-              academic module.
-            </p>
+            <h2>Create class</h2>
+            <p>A unique course code is generated after creation.</p>
           </div>
 
-          <button
-            className="close-btn"
-            onClick={closeModal}
-          >
-            ×
+          <button className="close-btn" onClick={closeModal} aria-label="Close">
+            x
           </button>
         </div>
 
-        {/* Body */}
         <div className="modal-body">
+          <label className="modal-field">
+            Class name
+            <input
+              type="text"
+              name="name"
+              value={form.name}
+              onChange={updateForm}
+              placeholder="Data Structures"
+            />
+          </label>
 
-          <div className="section-title">
-            <span className="section-icon"><FontAwesomeIcon icon={faIdCard} /></span>
-            <h3>Class Identity</h3>
-          </div>
-
-          <div className="form-row">
-
-            <div className="input-group large">
-              <label>
-                Class Name <span>*</span>
-              </label>
-
-              <input
-                type="text"
-                placeholder="e.g. Introduction to Computer Science"
-              />
-            </div>
-
-            <div className="input-group small">
-              <label>
-                Shortform <span>*</span>
-              </label>
-
-              <input
-                type="text"
-                placeholder="e.g. CS101"
-              />
-            </div>
-          </div>
-
-          <hr />
-
-          <div className="section-title">
-            <span className="section-icon"><FontAwesomeIcon icon={faShieldHalved} /></span>
-            <h3>Default Permissions</h3>
-          </div>
-
-          {/* Permission 1 */}
           <div className="permission-card">
-
-            <div className="permission-info">
-              <h4>Comment Permission</h4>
-
-              <p>
-                Allow students to post comments on announcements
-                and modules.
-              </p>
-            </div>
-
+            <h4>Comment permission</h4>
             <label className="switch">
               <input
                 type="checkbox"
                 checked={commentPermission}
-                onChange={() =>
-                  setCommentPermission(!commentPermission)
-                }
+                onChange={() => setCommentPermission(!commentPermission)}
               />
-
               <span className="slider"></span>
             </label>
           </div>
 
-          {/* Permission 2 */}
           <div className="permission-card">
-
-            <div className="permission-info">
-              <h4>File Sharing</h4>
-
-              <p>
-                Enable peer-to-peer file sharing within discussion
-                boards.
-              </p>
-            </div>
-
+            <h4>File sharing</h4>
             <label className="switch">
               <input
                 type="checkbox"
                 checked={fileSharing}
-                onChange={() =>
-                  setFileSharing(!fileSharing)
-                }
+                onChange={() => setFileSharing(!fileSharing)}
               />
-
               <span className="slider"></span>
             </label>
           </div>
+
+          {message && <div className="form-message">{message}</div>}
         </div>
 
-        {/* Footer */}
         <div className="modal-footer">
-
-          <button
-            className="cancel-btn"
-            onClick={closeModal}
-          >
-            Cancel
-          </button>
-
-          <button className="create-btn">
-            Create Class →
+          <button className="create-btn modal-primary" onClick={handleSubmit} disabled={busy || !form.name.trim()}>
+            {busy ? "Creating..." : "Create class"}
           </button>
         </div>
       </div>
